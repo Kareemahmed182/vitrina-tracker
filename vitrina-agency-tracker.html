@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vitrina Agency Tracker</title>
+<style>
+:root{--o:#F26B21;--o2:#FFF1E8;--bg:#F5F4F2;--c:#fff;--t:#1F1D1B;--m:#7A756F;--l:#E6E3DF;--g:#1E8E5A;--r:#D64545;--y:#B87A00}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--t)}
+header{position:sticky;top:0;z-index:9;background:var(--c);border-bottom:1px solid var(--l);display:flex;align-items:center;gap:4px;padding:0 20px;height:54px;overflow-x:auto}
+.logo{font-weight:800;font-size:19px;color:var(--o);margin-right:16px;letter-spacing:-.3px;white-space:nowrap}
+nav a{padding:7px 12px;border-radius:8px;color:var(--m);text-decoration:none;font-weight:600;white-space:nowrap}nav a.on,nav a:hover{background:var(--o2);color:var(--o)}
+main{max-width:1320px;margin:0 auto;padding:20px}h1{font-size:22px;margin:0}h3{margin:0 0 10px;font-size:15px}
+.card{background:var(--c);border:1px solid var(--l);border-radius:10px;padding:16px;margin-bottom:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-bottom:14px}.cards .card{margin:0}
+.cards b{display:block;font-size:24px;line-height:1.2}.cards span,.mu{color:var(--m)}.cards small{color:var(--m)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+input,select,textarea,button{font:inherit;color:inherit}
+input,select,textarea{border:1px solid var(--l);border-radius:8px;padding:8px 10px;background:#fff;width:100%}
+.bar input,.bar select{width:auto}#q{flex:1;min-width:200px}.sm{width:120px!important}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--o);outline-offset:-1px}
+button{cursor:pointer;border:1px solid var(--l);background:#fff;border-radius:8px;padding:8px 14px;font-weight:600}
+.btn{background:var(--o);border-color:var(--o);color:#fff}.btn2:hover{border-color:var(--o);color:var(--o)}.danger{color:var(--r)}.lk{border:0;background:none;color:var(--m)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px}.tabs .on{background:var(--o2);border-color:var(--o);color:var(--o)}.sp{flex:1}
+.tw{max-height:68vh;overflow:auto;background:#fff;border:1px solid var(--l);border-radius:10px}
+table{border-collapse:separate;border-spacing:0;width:100%;white-space:nowrap}
+th{position:sticky;top:0;background:#FBFAF9;text-align:left;padding:10px 12px;border-bottom:1px solid var(--l);cursor:pointer;z-index:2;font-size:13px;color:var(--m)}
+td{padding:9px 12px;border-bottom:1px solid #F0EDEA;vertical-align:middle}tbody tr{cursor:pointer}tbody tr:hover td{background:#FFF9F4}
+td:first-child,th:first-child{position:sticky;left:0;background:#fff;z-index:1;border-right:1px solid var(--l)}th:first-child{background:#FBFAF9;z-index:3}tbody tr:hover td:first-child{background:#FFF9F4}
+.b{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;margin:1px 3px 1px 0;background:#EEEBE7;color:#5B564F}
+.b.g{background:#E3F4EA;color:var(--g)}.b.r{background:#FBE4E4;color:var(--r)}.b.y{background:#FFF0CC;color:var(--y)}.b.o{background:var(--o2);color:var(--o)}.b.bl{background:#E4EEFB;color:#2F62B5}.b.m{background:#fff;border:1px dashed #C9C4BE;color:var(--m)}
+.sb{display:inline-block;width:64px;height:8px;background:#EEEBE7;border-radius:4px;vertical-align:middle;overflow:hidden;margin-right:6px}.sb i{display:block;height:100%;background:var(--o)}
+.row{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;margin:6px 0;font-size:13px}.row .tr{height:10px;background:#EEEBE7;border-radius:5px;display:flex;overflow:hidden}.row .tr i{display:block;height:100%}
+.row small{color:var(--m);text-align:right}
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:12px}label{font-weight:600;font-size:13px;color:#4A453F}label input,label select,label textarea{margin-top:4px;font-weight:400}label.wide{grid-column:1/-1}
+summary{font-weight:700;cursor:pointer;font-size:15px}.hd{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}.pick{width:auto;min-width:220px}
+dl{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;margin:0}dt{color:var(--m)}dd{margin:0;white-space:pre-wrap;word-break:break-word}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}.chips div{display:flex;justify-content:space-between;gap:8px}
+.r{text-align:right}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--t);color:#fff;padding:10px 18px;border-radius:8px;z-index:20}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 12px}.cost td{padding:6px 0;border:0;cursor:default}
+@media(max-width:640px){.row{grid-template-columns:100px 1fr 60px}dl{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="logo">Vitrina</div><nav>
+<a href="#dashboard" data-p="dashboard">Dashboard</a><a href="#database" data-p="database">Agency Database</a><a href="#add" data-p="add">Add Agency</a><a href="#agency" data-p="agency">Agency Details</a><a href="#settings" data-p="settings">Settings</a></nav></header>
+<main></main>
+<script>
+const $=s=>document.querySelector(s),KEY='vitrina.agency.tracker.v1';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const STAGES=['New','Contacted','Responded','Meeting scheduled','Proposal received','Under evaluation','Shortlisted','Selected','Rejected'];
+const OPT=['Included','Not included','Additional cost','Pending confirmation'];
+const SVC=[['strategy','Marketing strategy'],['branding','Branding'],['social','Social media'],['content','Content'],['video','Video'],['motion','Motion graphics'],['ads','Advertising'],['influencer','Influencer marketing'],['celebrity','Celebrity collaborations'],['pr','PR'],['ua','User acquisition'],['analytics','Analytics']];
+const CRIT=[['understanding','Understanding of Vitrina',15],['strategy','Marketing strategy',15],['creative','Creative quality',10],['experience','Relevant experience',10],['execution','Execution capabilities',15],['performance','Performance marketing',10],['network','Influencer/celebrity network',10],['communication','Communication',5],['value','Value for money',10]];
+const G={
+basic:{t:'Basic information',f:[['name','Agency name','text',1],['specialization','Specialization','sel:spec'],['contact','Contact person'],['phone','Phone'],['email','Email'],['website','Website'],['social','Social media'],['dateContacted','Date contacted','date'],['quote','Quoted prices (as stated)'],['proposalLink','Proposal link'],['notes','Notes and comments','area']]},
+follow:{t:'Follow-up',f:[['stage','Stage','sel:stage'],['lastContact','Last contact','date'],['nextFollow','Next follow-up','date'],['meetingDate','Meeting date','date'],['meetingStatus','Meeting status','sel:meet'],['proposalStatus','Proposal status','sel:prop']]},
+svc:{t:'Services',f:SVC.map(([k,l])=>['s_'+k,l,'sel:opt'])},
+exec:{t:'Execution',f:[['strat','Proposed strategy','area'],['plan90','First 90-day plan','area'],['team','Assigned team'],['manager','Account manager'],['deliv','Deliverables','area'],['clients','Previous clients','area'],['cases','Case studies','area'],['kpis','Expected KPIs','area']]},
+fin:{t:'Financials (EGP) — leave blank if unknown, enter 0 if free',f:[['setup','Setup fee (one-time)','num'],['monthly','Monthly agency fee','num'],['adBudget','Monthly advertising budget','num'],['production','Production fees (3-month total)','num'],['third','Third-party costs (3-month total)','num'],['tax','Taxes (3-month total)','num'],['terms','Payment terms'],['duration','Contract duration']]},
+eval:{t:'Evaluation — score each 0 to 10',f:[...CRIT.map(([k,l])=>['c_'+k,l,'score']),['strengths','Strengths','area'],['weaknesses','Weaknesses','area'],['concerns','Concerns','area'],['comments','Team comments','area'],['rec','Recommendation','sel:rec'],['decision','Decision','sel:dec']]}};
+const ALLF=Object.values(G).flatMap(g=>g.f),FD=k=>ALLF.find(f=>f[0]===k);
+const DEF={seq:0,w:Object.fromEntries(CRIT.map(c=>[c[0],c[2]])),L:{spec:['Full-service','Strategy & branding','Social & content','Video & motion','Performance marketing','Influencer & celebrity','PR & media'],meet:['Not scheduled','Scheduled','Completed','Cancelled'],prop:['Not requested','Requested','Received','Under review','Accepted','Declined'],rec:['Strongly recommend','Recommend','Neutral','Not recommended'],dec:['Pending','Go','No-go']}};
+let A=[],S=DEF,Q={s:'',st:'',sp:'',min:'',max:''},V='overview',SK=null,SD=1,PG='';
+function load(){let d={};try{d=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}const s=d.S||{};A=d.A||[];S={seq:s.seq||0,w:{...DEF.w,...s.w},L:{...DEF.L,...s.L}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({A,S}))}catch(e){toast('Could not save: browser storage is blocked. Use Settings → Export backup.')}}
+function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.append(d);setTimeout(()=>d.remove(),2600)}
+const iso=d=>new Date(Date.now()+d*864e5).toLocaleDateString('en-CA');
+const num=v=>v===''||v==null||isNaN(+v)?null:+v;
+const egp=n=>'EGP '+Math.round(n).toLocaleString('en-US');
+const go=h=>location.hash=h;
+const MK=['setup','monthly','adBudget','production','third','tax'];
+function calc(a){
+ const m=MK.filter(k=>num(a[k])===null),v=k=>num(a[k])||0;
+ const fees=v('setup')+v('monthly')*3,ads=v('adBudget')*3,extra=v('production')+v('third')+v('tax');
+ const sc=CRIT.map(([k])=>num(a['c_'+k])),nsc=sc.filter(x=>x!==null).length,ok=nsc===9;
+ let score=null;if(ok){const w=CRIT.map(([k])=>S.w[k]);score=sc.reduce((s,x,i)=>s+x*w[i],0)/(w.reduce((p,c)=>p+c,0)||1)}
+ const sv=SVC.map(([k])=>a['s_'+k]),inc=sv.filter(x=>x==='Included').length,add=sv.filter(x=>x==='Additional cost').length,pend=sv.filter(x=>!x||x==='Pending confirmation').length;
+ const t=iso(0),closed=['Selected','Rejected'].includes(a.stage),lc=a.lastContact||a.dateContacted,al=[],miss=[];
+ if(a.nextFollow&&a.nextFollow<t&&!closed)al.push(['Overdue follow-up','r']);
+ if(a.meetingDate&&a.meetingDate>=t&&a.meetingDate<=iso(3)&&a.meetingStatus!=='Cancelled')al.push(['Meeting soon','y']);
+ if(a.stage==='Contacted'&&lc&&lc<iso(-7))al.push(['No response','r']);
+ if(a.stage==='Proposal received')al.push(['Proposal to review','o']);
+ if(!a.email&&!a.phone)miss.push('contact details');if(m.length)miss.push(m.length+' cost field(s)');if(pend)miss.push(pend+' service(s) unconfirmed');
+ if(!ok&&STAGES.indexOf(a.stage)>=5)miss.push('evaluation scores');
+ if(miss.length)al.push(['Missing info','m']);
+ return{fees,ads,extra,total:fees+ads+extra,miss:m.length,fc:!m.length,score,ok,nsc,inc,add,pend,al,missing:miss}}
+function rows(){const R=A.map(a=>({a,c:calc(a)}));R.filter(r=>r.c.ok).sort((x,y)=>y.c.score-x.c.score).forEach((r,i)=>r.c.rank=i+1);return R}
+const flt=r=>(!Q.s||JSON.stringify(Object.values(r.a)).toLowerCase().includes(Q.s))&&(!Q.st||r.a.stage===Q.st)&&(!Q.sp||r.a.specialization===Q.sp)&&(!Q.min||r.c.total>=+Q.min)&&(!Q.max||r.c.total<=+Q.max);
+const STC={New:'',Contacted:'',Responded:'bl','Meeting scheduled':'bl','Proposal received':'o','Under evaluation':'o',Shortlisted:'g',Selected:'g',Rejected:'r'};
+const stg=s=>`<span class="b ${STC[s]||''}">${esc(s||'—')}</span>`;
+const chip=v=>`<span class="b ${{Included:'g','Additional cost':'y','Pending confirmation':'m'}[v]||''}">${esc(v||'Not set')}</span>`;
+const alerts=c=>c.al.map(([t,k])=>`<span class="b ${k}"${t==='Missing info'?` title="${esc(c.missing.join(', '))}"`:''}>${t}</span>`).join('')||'<span class=mu>—</span>';
+const tot=c=>c.miss===6?'<span class=mu>No pricing yet</span>':egp(c.total)+(c.fc?'':'<sup title="Some costs are missing, so this total is incomplete"> *</sup>');
+const sbar=c=>c.ok?`<span class=sb><i style="width:${c.score*10}%"></i></span><b>${c.score.toFixed(1)}</b>`:`<span class="b m">Incomplete ${c.nsc}/9</span>`;
+const val=(f,v)=>!v?'<span class=mu>—</span>':/^https?:\/\//.test(v)?`<a href="${esc(v)}" target=_blank rel=noopener>${esc(v)}</a>`:esc(v);
+function cell(f,v){const t=f[2]||'text';if(t==='sel:opt')return chip(v);if(t==='num')return num(v)===null?'<span class=mu>—</span>':egp(v);if(f[0]==='stage')return stg(v);if(t==='area')return esc(String(v||'').slice(0,60))||'<span class=mu>—</span>';return val(f,v)}
+const C=(l,f,s)=>({l,f,s});
+function cols(v){
+ const fc=k=>{const f=FD(k);return C(f[1],r=>cell(f,r.a[k]),r=>r.a[k])},ag=C('Agency',r=>`<b>${esc(r.a.name)}</b><br><small class=mu>${r.a.id}</small>`,r=>r.a.name.toLowerCase());
+ const T=r=>tot(r.c),al=C('Alerts',r=>alerts(r.c),r=>r.c.al.length),sc=C('Score',r=>sbar(r.c),r=>r.c.score),rk=C('Rank',r=>r.c.rank?'#'+r.c.rank:'—',r=>r.c.rank);
+ if(v==='overview')return[ag,fc('stage'),fc('specialization'),fc('nextFollow'),al,C('Services',r=>`${r.c.inc} included · ${r.c.add} extra`,r=>r.c.inc),C('3-month total',T,r=>r.c.total),sc,rk,fc('rec')];
+ const ex={follow:[al],svc:[C('Included',r=>r.c.inc,r=>r.c.inc),C('Additional cost',r=>r.c.add,r=>r.c.add)],fin:[C('Agency fees (3 mo)',r=>egp(r.c.fees),r=>r.c.fees),C('Ad spend (3 mo)',r=>egp(r.c.ads),r=>r.c.ads),C('Additional expenses',r=>egp(r.c.extra),r=>r.c.extra),C('Total (3 mo)',T,r=>r.c.total)],eval:[sc,rk]}[v]||[];
+ return[ag,...G[v].f.map(f=>C(f[1],r=>cell(f,r.a[f[0]]),r=>r.a[f[0]])),...ex]}
+const VW=[['overview','Overview'],['basic','Basic info'],['follow','Follow-up'],['svc','Services'],['exec','Execution'],['fin','Financials'],['eval','Evaluation']];
+function sortBy(i){if(SK===i)SD=-SD;else{SK=i;SD=1}draw()}
+function dbase(R){
+ const Cs=cols(V);if(SK!==null&&Cs[SK]){const s=Cs[SK].s,k=x=>{const y=s(x);return y==null||y===''?null:y};R=[...R].sort((x,y)=>{const a=k(x),b=k(y);return a===null?1:b===null?-1:(a>b?1:a<b?-1:0)*SD})}
+ return`<div class=tabs>${VW.map(([k,l])=>`<button class="${V===k?'on':''}" onclick="V='${k}';SK=null;draw()">${l}</button>`).join('')}<span class=sp></span><span class=mu>${R.length} of ${A.length}</span><button class=btn2 onclick="exportCSV()">Export CSV</button><button class=btn onclick="go('add')">+ Add agency</button></div>`+
+ (R.length?`<div class=tw><table><thead><tr>${Cs.map((c,i)=>`<th onclick="sortBy(${i})">${c.l}${SK===i?(SD>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${R.map(r=>`<tr onclick="go('agency/${r.a.id}')">${Cs.map(c=>`<td>${c.f(r)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:empty())}
+const empty=()=>A.length?'<div class="card mu">No agencies match these filters.</div>':`<div class=card><h3>No agencies yet</h3><p class=mu>Add the first agency you contacted, or load 3 sample agencies to see how the tracker works. You can delete the samples later in Settings.</p><button class=btn onclick="go('add')">+ Add agency</button> <button onclick="sample()">Load sample agencies</button></div>`;
+function dash(R){
+ if(!R.length)return empty();
+ const n=R.length,cnt=f=>R.filter(f).length,done=R.filter(r=>r.c.ok).sort((x,y)=>y.c.score-x.c.score),fin=R.filter(r=>r.c.fc);
+ const avg=done.length?done.reduce((s,r)=>s+r.c.score,0)/done.length:null,tc=fin.map(r=>r.c.total);
+ const card=(l,v,s='')=>`<div class=card><span>${l}</span><b>${v}</b><small>${s}</small></div>`;
+ const bar=(l,v,max,col,x='')=>`<div class=row><span>${l}</span><div class=tr><i style="width:${max?v/max*100:0}%;background:${col}"></i></div><small>${x||v}</small></div>`;
+ const att=R.filter(r=>r.c.al.length).slice(0,8);
+ const mx=Math.max(1,...R.map(r=>r.c.total));
+ return`<div class=cards>${card('Agencies contacted',n)}${card('Responded',cnt(r=>!['New','Contacted'].includes(r.a.stage)))}${card('Meetings scheduled',cnt(r=>r.a.stage==='Meeting scheduled'||r.a.meetingStatus==='Scheduled'))}${card('Proposals received',cnt(r=>['Received','Under review','Accepted'].includes(r.a.proposalStatus)||STAGES.indexOf(r.a.stage)>=4&&r.a.stage!=='Rejected'))}${card('Shortlisted',cnt(r=>r.a.stage==='Shortlisted'))}${card('Rejected',cnt(r=>r.a.stage==='Rejected'))}${card('Awaiting follow-up',cnt(r=>r.c.al.some(a=>['Overdue follow-up','No response'].includes(a[0]))),'overdue or no response')}${card('Average score',avg===null?'—':avg.toFixed(1)+' / 10',done.length+' fully scored')}${card('Highest rated',done[0]?esc(done[0].a.name):'—',done[0]?done[0].c.score.toFixed(1)+' / 10':'needs all 9 scores')}${card('3-month budget range',tc.length?(Math.min(...tc)===Math.max(...tc)?egp(tc[0]):egp(Math.min(...tc))+' – '+egp(Math.max(...tc))):'—',tc.length+' with complete pricing')}</div>
+<div class=two><div class=card><h3>Needs attention</h3>${att.length?att.map(r=>`<div style="margin:6px 0;cursor:pointer" onclick="go('agency/${r.a.id}')"><b>${esc(r.a.name)}</b><br>${alerts(r.c)}</div>`).join(''):'<span class=mu>Nothing overdue. Good.</span>'}</div>
+<div class=card><h3>Status breakdown</h3>${STAGES.map(s=>bar(s,cnt(r=>r.a.stage===s),n,'var(--o)')).join('')}</div>
+<div class=card><h3>Top 5 by evaluation score</h3>${done.length?done.slice(0,5).map(r=>bar('#'+r.c.rank+' '+esc(r.a.name),r.c.score,10,'var(--o)',r.c.score.toFixed(1))).join(''):'<span class=mu>Scores appear here once an agency has all 9 categories scored.</span>'}${R.length-done.length?`<p class=mu>${R.length-done.length} agencies incomplete, not ranked.</p>`:''}</div>
+<div class=card><h3>Three-month cost comparison</h3><div class=lg><i style="background:var(--o)"></i>Agency fees<i style="background:#3B3631"></i>Advertising<i style="background:#BDB7B0"></i>Other expenses</div>${[...R].filter(r=>r.c.miss<6).sort((a,b)=>a.c.total-b.c.total).map(r=>`<div class=row><span>${esc(r.a.name)}${r.c.fc?'':' *'}</span><div class=tr style="width:${r.c.total/mx*100}%"><i style="flex:${r.c.fees};background:var(--o)"></i><i style="flex:${r.c.ads};background:#3B3631"></i><i style="flex:${r.c.extra};background:#BDB7B0"></i></div><small>${egp(r.c.total)}</small></div>`).join('')||'<span class=mu>No pricing entered yet.</span>'}<p class=mu>* incomplete: missing costs are not counted as zero.</p></div></div>
+<div class=card><h3>Services comparison</h3><div class=lg><i style="background:var(--g)"></i>Included<i style="background:var(--y)"></i>Additional cost<i style="background:#BDB7B0"></i>Not included / pending</div>${SVC.map(([k,l])=>{const i=cnt(r=>r.a['s_'+k]==='Included'),a=cnt(r=>r.a['s_'+k]==='Additional cost');return`<div class=row><span>${l}</span><div class=tr><i style="flex:${i};background:var(--g)"></i><i style="flex:${a};background:var(--y)"></i><i style="flex:${n-i-a};background:#E2DED9"></i></div><small>${i} + ${a}</small></div>`}).join('')}</div>`}
+function bar(){const o=(arr,v,ph)=>`<option value="">${ph}</option>`+arr.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('');
+ return`<div class=bar><input id=q placeholder="Search any agency, contact, note…" value="${esc(Q.s)}" oninput="Q.s=this.value.toLowerCase();draw()"><select onchange="Q.st=this.value;draw()">${o(STAGES,Q.st,'All statuses')}</select><select onchange="Q.sp=this.value;draw()">${o(S.L.spec,Q.sp,'All specializations')}</select><input type=number class=sm placeholder="Min EGP" value="${Q.min}" oninput="Q.min=this.value;draw()"><input type=number class=sm placeholder="Max EGP" value="${Q.max}" oninput="Q.max=this.value;draw()"><button class=lk onclick="Q={s:'',st:'',sp:'',min:'',max:''};render()">Clear filters</button></div><div id=res></div>`}
+function draw(){const R=rows().filter(flt);$('#res').innerHTML=PG==='dashboard'?dash(R):dbase(R)}
+function fld(f,v){const[k,l,t='text']=f;let i;
+ if(t.startsWith('sel:')){const o=t==='sel:opt'?OPT:t==='sel:stage'?STAGES:S.L[t.slice(4)];i=`<select name="${k}"><option value="">—</option>${o.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('')}</select>`}
+ else if(t==='area')i=`<textarea name="${k}" rows="2">${esc(v)}</textarea>`;
+ else i=`<input name="${k}" type="${t==='date'?'date':t==='text'?'text':'number'}"${t==='num'?' min=0 step=any':''}${t==='score'?' min=0 max=10 step=0.5':''}${f[3]?' required':''} value="${esc(v)}">`;
+ return`<label class="${t==='area'?'wide':''}">${l}${i}</label>`}
+function formPage(a){const ed=!!a;if(ed===false&&0)return'';
+ const d=a||{stage:'New',dateContacted:iso(0),lastContact:iso(0),meetingStatus:'Not scheduled',proposalStatus:'Not requested',decision:'Pending',...Object.fromEntries(SVC.map(([k])=>['s_'+k,'Pending confirmation']))};
+ return`<div class=hd><h1>${ed?'Edit '+esc(a.name):'Add agency'}</h1><span class=mu>Only the agency name is required. Everything else can be filled in later.</span></div><form onsubmit="saveForm(event,'${ed?a.id:''}')">${Object.entries(G).map(([k,g])=>`<details class=card ${k==='basic'||k==='follow'?'open':''}><summary>${g.t}</summary><div class=fg>${g.f.map(f=>fld(f,d[f[0]])).join('')}</div></details>`).join('')}<button class=btn type=submit>Save agency</button> <button type=button onclick="history.back()">Cancel</button></form>`}
+function saveForm(e,id){e.preventDefault();const o=Object.fromEntries(new FormData(e.target));
+ if(id){const i=A.findIndex(a=>a.id===id);A[i]={...A[i],...o}}
+ else{if(A.some(a=>a.name.trim().toLowerCase()===o.name.trim().toLowerCase())&&!confirm('An agency with this name already exists. Add it anyway?'))return;o.id='AG-'+String(++S.seq).padStart(3,'0');A.push(o);id=o.id}
+ save();toast('Agency saved');go('agency/'+id)}
+function setStage(id,v){const a=A.find(x=>x.id===id);a.stage=v;save();render()}
+function delAgency(id){if(confirm('Delete this agency permanently?')){A=A.filter(a=>a.id!==id);save();go('database')}}
+function detail(id){
+ const R=rows(),r=R.find(x=>x.a.id===id);
+ const pick=`<select class=pick onchange="go('agency/'+this.value)"><option value="">Select an agency…</option>${R.map(x=>`<option value="${x.a.id}"${x.a.id===id?' selected':''}>${esc(x.a.name)}</option>`).join('')}</select>`;
+ if(!r)return`<div class=hd><h1>Agency details</h1>${pick}</div>${A.length?'<div class="card mu">Choose an agency above, or click one in the database.</div>':empty()}`;
+ const{a,c}=r,cost=[['Setup fee','setup',1],['Monthly agency fee × 3','monthly',3],['Monthly ad budget × 3','adBudget',3],['Production fees','production',1],['Third-party costs','third',1],['Taxes','tax',1]].map(([l,k,m])=>`<tr class=cost><td>${l}</td><td class=r>${num(a[k])===null?'<span class="b y">Missing</span>':egp(num(a[k])*m)}</td></tr>`).join('');
+ const dl=g=>`<div class=card><h3>${G[g].t.split(' —')[0]}</h3><dl>${G[g].f.filter(f=>!['num','score','sel:opt'].includes(f[2])&&f[0]!=='stage').map(f=>`<dt>${f[1]}</dt><dd>${val(f,a[f[0]])}</dd>`).join('')}</dl></div>`;
+ return`<div class=hd><div><h1>${esc(a.name)}</h1><span class=mu>${a.id} · </span><select class=pick style="min-width:0;width:auto" onchange="setStage('${a.id}',this.value)">${STAGES.map(s=>`<option${s===a.stage?' selected':''}>${s}</option>`).join('')}</select></div><div>${pick} <button class=btn onclick="go('edit/${a.id}')">Edit</button> <button class=danger onclick="delAgency('${a.id}')">Delete</button></div></div>
+ <div style="margin-bottom:12px">${alerts(c)}${c.missing.length?`<span class=mu> Missing: ${esc(c.missing.join(', '))}</span>`:''}</div>
+ <div class=cards><div class=card><span>Weighted score</span><b>${c.ok?c.score.toFixed(1)+' / 10':'Incomplete'}</b><small>${c.ok?'Rank #'+c.rank+' of '+R.filter(x=>x.c.ok).length:c.nsc+' of 9 categories scored'}</small></div><div class=card><span>Three-month investment</span><b>${tot(c)}</b><small>${egp(c.fees)} fees · ${egp(c.ads)} ads · ${egp(c.extra)} other</small></div><div class=card><span>Services</span><b>${c.inc} included</b><small>${c.add} extra cost · ${c.pend} unconfirmed</small></div></div>
+ <div class=two><div class=card><h3>Cost breakdown</h3><table>${cost}<tr class=cost><td><b>Estimated total</b></td><td class=r><b>${tot(c)}</b></td></tr></table></div>
+ <div class=card><h3>Evaluation</h3>${CRIT.map(([k,l])=>{const v=num(a['c_'+k]);return`<div class=row><span>${l} <small class=mu>${S.w[k]}%</small></span><div class=tr><i style="width:${(v||0)*10}%;background:var(--o)"></i></div><small>${v===null?'—':v}</small></div>`}).join('')}</div></div>
+ <div class=card><h3>Services</h3><div class=chips>${SVC.map(([k,l])=>`<div><span>${l}</span>${chip(a['s_'+k])}</div>`).join('')}</div></div>
+ <div class=two>${['basic','follow','exec','fin','eval'].map(dl).join('')}</div>`}
+function settings(){return`<div class=hd><h1>Settings</h1></div><form onsubmit="saveSettings(event)"><div class=two><div class=card><h3>Scoring weights <span id=ws class=mu></span></h3>${CRIT.map(([k,l])=>`<label style="display:flex;justify-content:space-between;align-items:center;margin:6px 0">${l}<input name="w_${k}" type=number min=0 max=100 value="${S.w[k]}" style="width:80px" oninput="sumW()"></label>`).join('')}<p class=mu>Weights should total 100. Scores are always out of 10.</p></div>
+ <div class=card><h3>Dropdown options (one per line)</h3>${[['spec','Specializations'],['meet','Meeting status'],['prop','Proposal status'],['rec','Recommendation'],['dec','Decision']].map(([k,l])=>`<label>${l}<textarea name="l_${k}" rows=${Math.min(S.L[k].length,6)||2}>${esc(S.L[k].join('\n'))}</textarea></label>`).join('')}<p class=mu>Pipeline stages and service options are fixed so dashboard counts stay reliable.</p></div></div><button class=btn>Save settings</button></form>
+ <div class=card style="margin-top:14px"><h3>Data</h3><p class=mu>Data is stored in this browser and survives refreshes. To share with teammates, export a backup and import it on their computer.</p><button onclick="backup()">Export backup (JSON)</button> <button onclick="exportCSV()">Export CSV (opens in Excel)</button> <label style="display:inline-block;font-weight:600"><input type=file accept=".json" hidden onchange="restore(this.files[0])"><span class=btn2 style="border:1px solid var(--l);border-radius:8px;padding:8px 14px;cursor:pointer;display:inline-block">Import backup</span></label> <button onclick="sample()">Load sample agencies</button> <button onclick="delSample()">Delete sample agencies</button> <button class=danger onclick="wipe()">Erase all data</button></div>`}
+function sumW(){const t=[...document.querySelectorAll('[name^=w_]')].reduce((s,i)=>s+(+i.value||0),0);$('#ws').textContent='— total '+t+'%'+(t===100?'':' (should be 100)')}
+function saveSettings(e){e.preventDefault();const f=new FormData(e.target);CRIT.forEach(([k])=>S.w[k]=+f.get('w_'+k)||0);['spec','meet','prop','rec','dec'].forEach(k=>{const l=String(f.get('l_'+k)).split('\n').map(x=>x.trim()).filter(Boolean);if(l.length)S.L[k]=l});save();toast('Settings saved');render()}
+function dl(name,text,type){const u=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),500)}
+function backup(){dl('vitrina-agencies-'+iso(0)+'.json',JSON.stringify({A,S}),'application/json')}
+function restore(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.A))throw 0;if(!confirm('Replace all current data with this backup?'))return;A=d.A;S={...DEF,...d.S};save();render();toast('Backup imported')}catch(e){toast('That file is not a valid Vitrina backup')}};r.readAsText(f)}
+function exportCSV(){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',R=rows();
+ const h=['ID',...ALLF.map(f=>f[1]),'Agency fees 3 mo','Ad spend 3 mo','Additional expenses','Total 3 mo','Costs complete','Weighted score','Rank','Services included','Services additional cost'];
+ dl('vitrina-agencies-'+iso(0)+'.csv','\ufeff'+[h,...R.map(({a,c})=>[a.id,...ALLF.map(f=>a[f[0]]),c.fees,c.ads,c.extra,c.total,c.fc?'Yes':'No ('+c.miss+' missing)',c.ok?c.score.toFixed(2):'Incomplete',c.rank||'',c.inc,c.add])].map(r=>r.map(q).join(',')).join('\r\n'),'text/csv')}
+function sample(){const d=iso,sv=s=>Object.fromEntries(SVC.map(([k],i)=>['s_'+k,OPT[+s[i]]||OPT[3]])),sc=a=>Object.fromEntries(CRIT.map(([k],i)=>['c_'+k,a[i]??'']));
+ [{name:'Sample – Nile Creative',specialization:'Full-service',contact:'Mona Adel',email:'mona@example.com',stage:'Under evaluation',dateContacted:d(-20),lastContact:d(-3),nextFollow:d(3),meetingDate:d(-8),meetingStatus:'Completed',proposalStatus:'Under review',...sv('000000011110'),setup:25000,monthly:60000,adBudget:150000,production:40000,third:10000,tax:12000,...sc([8,8,9,7,8,7,6,9,7]),rec:'Recommend',decision:'Pending'},
+  {name:'Sample – Cairo Growth Lab',specialization:'Performance marketing',contact:'Omar Said',phone:'0100 000 0000',stage:'Proposal received',dateContacted:d(-15),lastContact:d(-9),nextFollow:d(-2),meetingStatus:'Completed',proposalStatus:'Received',...sv('100000030000'),setup:0,monthly:45000,adBudget:200000,...sc([7,8,6,8,7,9])},
+  {name:'Sample – Delta Influence',specialization:'Influencer & celebrity',contact:'Salma Hany',email:'salma@example.com',stage:'Contacted',dateContacted:d(-12),lastContact:d(-10),meetingDate:d(2),meetingStatus:'Scheduled',proposalStatus:'Not requested'}].forEach(o=>{o.id='AG-'+String(++S.seq).padStart(3,'0');o._demo=1;A.push(o)});save();render();toast('3 sample agencies loaded')}
+function delSample(){A=A.filter(a=>!a._demo);save();render();toast('Sample agencies removed')}
+function wipe(){if(confirm('Erase ALL agencies and settings? Export a backup first.')){A=[];S=JSON.parse(JSON.stringify(DEF));save();render()}}
+function render(){const[p,id]=location.hash.slice(1).split('/');PG=p||'dashboard';
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===(PG==='edit'?'add':PG)));const m=$('main');
+ if(PG==='dashboard'||PG==='database'){m.innerHTML=bar();draw()}
+ else if(PG==='add')m.innerHTML=formPage(null);
+ else if(PG==='edit'){const a=A.find(x=>x.id===id);m.innerHTML=a?formPage(a):'<div class="card mu">Agency not found.</div>'}
+ else if(PG==='agency')m.innerHTML=detail(id);
+ else if(PG==='settings'){m.innerHTML=settings();sumW()}
+ else go('dashboard');scrollTo(0,0)}
+load();addEventListener('hashchange',render);render();
+</script></body></html>
